@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Checkout simulado";
+}
+
+<div class="alert alert-warning">
+    <strong>Checkout simulado.</strong> Na Parte 2 desta série, este passo acontece no checkout da Hotmart,
+    e a confirmação chega por webhook.
+</div>
+
+<p>Plano mensal de demonstração: acesso a todos os cursos por 30 dias.</p>
+<form asp-action="ConfirmarSimulacao" method="post">
+    <button type="submit" class="btn btn-success">Confirmar "pagamento"</button>
+</form>

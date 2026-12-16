@@ -1,0 +1,10 @@
+@model Cursos.Dominio.Aula
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+
+<h1>@Model.Titulo</h1>
+<div class="ratio ratio-16x9 bg-dark text-white d-flex align-items-center justify-content-center rounded">
+    <div class="d-flex align-items-center justify-content-center">▶ Aqui entraria o vídeo da aula @Model.Ordem</div>
+</div>
+<a class="btn btn-link mt-3" asp-controller="Cursos" asp-action="Detalhes" asp-route-id="@Model.CursoId">← Voltar ao curso</a>

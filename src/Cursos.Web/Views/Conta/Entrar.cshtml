@@ -1,0 +1,21 @@
+@model string?
+@{
+    ViewData["Title"] = "Entrar";
+}
+
+<h1>Entrar</h1>
+<p class="text-muted">Login de demonstração: basta nome e e-mail. Use o mesmo e-mail que usará no checkout.</p>
+
+<form asp-action="Entrar" method="post" class="col-md-6">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" name="returnUrl" value="@Model" />
+    <div class="mb-3">
+        <label class="form-label" for="nome">Nome</label>
+        <input class="form-control" id="nome" name="nome" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="email">E-mail</label>
+        <input class="form-control" id="email" name="email" type="email" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Entrar</button>
+</form>
