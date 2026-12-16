@@ -1,0 +1,30 @@
+@model Cursos.Web.Models.DetalhesDoCurso
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+
+<h1>@Model.Titulo</h1>
+<p class="text-muted">@Model.Descricao</p>
+
+<ol class="list-group list-group-numbered">
+    @foreach (var aula in Model.Aulas)
+    {
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>
+                @aula.Titulo
+                @if (aula.PreviaGratuita)
+                {
+                    <span class="badge text-bg-success ms-2">prévia</span>
+                }
+            </span>
+            @if (aula.Liberada)
+            {
+                <a class="btn btn-sm btn-outline-primary" asp-controller="Aulas" asp-action="Assistir" asp-route-id="@aula.Id">Assistir</a>
+            }
+            else
+            {
+                <a class="btn btn-sm btn-outline-secondary" asp-controller="Assinatura" asp-action="Index">🔒 Assine para ver</a>
+            }
+        </li>
+    }
+</ol>
